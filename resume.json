@@ -57,6 +57,18 @@
     ],
     "work" : [
         {
+            "name": "Civil Service",
+            "position": "Lead technical architect",
+            "startDate": "2025-07-08"
+        },
+        {
+            "name": "Pair",
+            "url": "https://www.pairnow.ai/",
+            "position": "Senior fullstack developer",
+            "startDate": "2025-04-07",
+            "endDate": "2025-06-27"
+        },
+        {
             "name": "Pledge",
             "url": "https://www.pledge.io/",
             "position": "Senior fullstack developer",
