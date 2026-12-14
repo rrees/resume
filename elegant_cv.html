@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ basics.name }} — CV</title>
+  <style>
+    /* ==========================================================================
+       Base & Print Layout (Replicating jsonresume-theme-elegant)
+       ========================================================================== */
+    :root {
+      --bg-page: #f0f0f0;
+      --bg-card: #ffffff;
+      --text-main: #333333;
+      --text-muted: #777777;
+      --border-light: #e5e5e5;
+      --accent: #337ab7;
+      --accent-hover: #23527c;
+      --tag-bg: #eef3f7;
+      --tag-text: #2c5282;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       Card Surfaces
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border-light);
+      margin: 16px 0;
+    }
+
+    .text-uppercase {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Left Profile Sidebar (28%)
+       ========================================================================== */
+    .sidebar {
+      flex: 0 0 28%;
+      max-width: 28%;
+    }
+
+    .profile-pic {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .profile-pic img {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--border-light);
+    }
+
+    .name-and-profession {
+      text-align: center;
+    }
+
+    .name-and-profession h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .name-and-profession .label {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    .contact-icon {
+      flex: 0 0 16px;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .profiles-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      background: #fafafa;
+      color: var(--text-main);
+    }
+
+    .languages-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .languages-list li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       Right Main Background Card (72%)
+       ========================================================================== */
+    .main-content {
+      flex: 1 1 72%;
+      max-width: 72%;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #444;
+    }
+
+    .section-block {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-icon {
+      flex: 0 0 24px;
+      padding-top: 2px;
+      color: var(--text-muted);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .section-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #555;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 5px;
+    }
+
+    /* Timeline / Nested Entries */
+    .entry-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .entry-item {
+      position: relative;
+      padding-left: 14px;
+      border-left: 2px solid var(--border-light);
+      margin-bottom: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .entry-subtitle {
+      font-weight: 400;
+      color: var(--text-main);
+    }
+
+    .entry-date {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .entry-summary {
+      margin: 6px 0;
+      font-size: 13.5px;
+    }
+
+    .highlights {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .highlights li {
+      margin-bottom: 4px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .skill-group {
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 3px;
+      padding: 10px 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .skill-name {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .skill-level {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .keyword-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    /* Interests */
+    .interests-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .interest-item {
+      break-inside: avoid;
+    }
+
+    /* ==========================================================================
+       Responsive & Print Rules (Preserve Two-Column Layout in PDF)
+       ========================================================================== */
+    @media screen and (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar,
+      .main-content {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 12.5px;
+      }
+      .container {
+        max-width: 100%;
+        gap: 14px;
+        flex-direction: row !important;
+      }
+      .sidebar {
+        flex: 0 0 28% !important;
+        max-width: 28% !important;
+      }
+      .main-content {
+        flex: 1 1 72% !important;
+        max-width: 72% !important;
+      }
+      .card {
+        box-shadow: none;
+        padding: 16px 18px;
+      }
+      a {
+        color: #222;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ==================== LEFT PROFILE SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="card">
+        {% set avatar = basics.image or basics.picture %}
+        {% if avatar %}
+        <div class="profile-pic">
+          <img src="{{ avatar }}" alt="{{ basics.name }}" />
+        </div>
+        {% endif %}
+
+        <div class="name-and-profession">
+          <h1>{{ basics.name }}</h1>
+          {% if basics.label %}
+          <p class="label">{{ basics.label }}</p>
+          {% endif %}
+        </div>
+
+        <hr />
+
+        <ul class="contact-list">
+          {% if basics.location %}
+          <li>
+            <span class="contact-icon">&#9906;</span>
+            <span>
+              {% set loc_parts = [basics.location.city, basics.location.region, basics.location.countryCode] | select | list %}
+              {{ loc_parts | join(", ") }}
+            </span>
+          </li>
+          {% endif %}
+
+          {% if basics.phone %}
+          <li>
+            <span class="contact-icon">&#9742;</span>
+            <span><a href="tel:{{ basics.phone }}">{{ basics.phone }}</a></span>
+          </li>
+          {% endif %}
+
+          {% if basics.email %}
+          <li>
+            <span class="contact-icon">&#9993;</span>
+            <span><a href="mailto:{{ basics.email }}">{{ basics.email }}</a></span>
+          </li>
+          {% endif %}
+
+          {% set site = basics.url or basics.website %}
+          {% if site %}
+          <li>
+            <span class="contact-icon">&#127760;</span>
+            <span><a href="{{ site }}">{{ site | replace("https://", "") | replace("http://", "") }}</a></span>
+          </li>
+          {% endif %}
+        </ul>
+
+        {% if basics.profiles %}
+        <hr />
+        <div class="profiles-list">
+          {% for profile in basics.profiles %}
+            {% if profile.url %}
+              <a class="profile-badge" href="{{ profile.url }}">{{ profile.network }}</a>
+            {% else %}
+              <span class="profile-badge">{{ profile.network }}: {{ profile.username }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if languages %}
+        <hr />
+        <h4 class="section-heading text-uppercase" style="margin-bottom: 8px;">Languages</h4>
+        <ul class="languages-list">
+          {% for lang in languages %}
+          <li>
+            <strong>{{ lang.language }}</strong>
+            <span class="text-muted">{{ lang.fluency }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT BACKGROUND CARD ==================== -->
+    <main class="main-content">
+      <div class="card">
+        <h2 class="card-title text-uppercase">Background</h2>
+        <hr />
+
+        <!-- ABOUT -->
+        {% if basics.summary %}
+        <section class="section-block" id="about">
+          <div class="section-icon">&#9787;</div>
+          <div class="section-body">
+            <h3 class="section-heading text-uppercase">About</h3>
+            <p style="margin: 0;">{{ basics.summary }}</p>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- WORK EXPERIENCE -->
+        {% if work %}
+        <section class="section-block" id="work-experience">
+          <div class="section-icon">&#128188;</div>
+          <div class="section-body">
+            <h3 class="section-heading text-uppercase">Work Experience</h3>
+            <ul class="entry-list">
+              {% for job in work %}
+              <li class="entry-item">
+                <div class="entry-header">
+                  <h4 class="entry-title">
+                    {{ job.position }}
+                    {% if job.name %}
+                      <span class="entry-subtitle">
+                        &mdash;
+                        {% if job.url %}<a href="{{ job.url }}">{{ job.name }}</a>{% else %}{{ job.name }}{% endif %}
+                      </span>
+                    {% endif %}
+                  </h4>
+                  <span class="entry-date">
+                    {{ job.startDate | format_date }} &ndash; {{ job.endDate | format_date if job.endDate else "Present" }}
+                  </span>
+                </div>
+                {% if job.summary %}
+                <p class="entry-summary">{{ job.summary }}</p>
+                {% endif %}
+                {% if job.highlights %}
+                <ul class="highlights">
+                  {% for item in job.highlights %}
+                  <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- SKILLS -->
+        {% if skills %}
+        <section class="section-block" id="skills">
+          <div class="section-icon">&#9881;</div>
+          <div class="section-body">
+            <h3 class="section-heading text-uppercase">Skills</h3>
+            <div class="skills-grid">
+              {% for skill in skills %}
+              <div class="skill-group">
+                <div class="skill-name">
+                  {{ skill.name }}
+                  {% if skill.level %}<span class="skill-level">({{ skill.level }})</span>{% endif %}
+                </div>
+                {% if skill.keywords %}
+                <div class="keyword-tags">
+                  {% for kw in skill.keywords %}
+                  <span class="tag">{{ kw }}</span>
+                  {% endfor %}
+                </div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- EDUCATION -->
+        {% if education %}
+        <section class="section-block" id="education">
+          <div class="section-icon">&#127891;</div>
+          <div class="section-body">
+            <h3 class="section-heading text-uppercase">Education</h3>
+            <ul class="entry-list">
+              {% for edu in education %}
+              <li class="entry-item">
+                <div class="entry-header">
+                  <h4 class="entry-title">
+                    {% if edu.area %}{{ edu.area }} ({{ edu.studyType}}){% endif %}
+                    {% if edu.institution %}
+                      <span class="entry-subtitle">&mdash; {{ edu.institution }}</span>
+                    {% endif %}
+                  </h4>
+                  <span class="entry-date">
+                    {{ edu.startDate | format_date }} &ndash; {{ edu.endDate | format_date if edu.endDate else "Present" }}
+                  </span>
+                </div>
+                {% if edu.score or edu.gpa %}
+                <p class="entry-summary text-muted">Grade / GPA: {{ edu.score or edu.gpa }}</p>
+                {% endif %}
+                {% if edu.courses %}
+                <ul class="highlights">
+                  {% for course in edu.courses %}
+                  <li>{{ course }}</li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- AWARDS -->
+        {% if awards %}
+        <section class="section-block" id="awards">
+          <div class="section-icon">&#127942;</div>
+          <div class="section-body">
+            <h3 class="section-heading text-uppercase">Awards</h3>
+            <ul class="entry-list">
+              {% for award in awards %}
+              <li class="entry-item">
+                <div class="entry-header">
+                  <h4 class="entry-title">
+                    {{ award.title }}
+                    {% if award.awarder %}<span class="entry-subtitle">&mdash; {{ award.awarder }}</span>{% endif %}
+                  </h4>
+                  {% if award.date %}
+                  <span class="entry-date">{{ award.date | format_date }}</span>
+                  {% endif %}
+                </div>
+                {% if award.summary %}
+                <p class="entry-summary">{{ award.summary }}</p>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- PUBLICATIONS -->
+        {% if publications %}
+        <section class="section-block" id="publications">
+          <div class="section-icon">&#128214;</div>
+          <div class="section-body">
+            <h3 class="section-heading text-uppercase">Publications</h3>
+            <ul class="entry-list">
+              {% for pub in publications %}
+              <li class="entry-item">
+                <div class="entry-header">
+                  <h4 class="entry-title">
+                    {% if pub.url %}<a href="{{ pub.url }}">{{ pub.name }}</a>{% else %}{{ pub.name }}{% endif %}
+                    {% if pub.publisher %}<span class="entry-subtitle">&mdash; {{ pub.publisher }}</span>{% endif %}
+                  </h4>
+                  {% if pub.releaseDate %}
+                  <span class="entry-date">{{ pub.releaseDate | format_date }}</span>
+                  {% endif %}
+                </div>
+                {% if pub.summary %}
+                <p class="entry-summary">{{ pub.summary }}</p>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- INTERESTS -->
+        {% if interests %}
+        <section class="section-block" id="interests">
+          <div class="section-icon">&#9733;</div>
+          <div class="section-body">
+            <h3 class="section-heading text-uppercase">Interests</h3>
+            <ul class="interests-list">
+              {% for interest in interests %}
+              <li class="interest-item">
+                <strong>{{ interest.name }}</strong>
+                {% if interest.keywords %}
+                <div class="keyword-tags" style="margin-top: 4px;">
+                  {% for kw in interest.keywords %}
+                  <span class="tag">{{ kw }}</span>
+                  {% endfor %}
+                </div>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

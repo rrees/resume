@@ -6,7 +6,7 @@ validate:
 
 build: validate
 	mkdir -p build
-	npx resumed render --output build/index.html --format html --theme jsonresume-theme-elegant
+	uv run python build_elegant.py --json resume.json --template elegant_cv.html --out-html build/index.html
 
 deploy: build
 	npx netlify deploy -s rrees-resume --dir build

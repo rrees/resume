@@ -33,6 +33,7 @@
     },
     "education" : [{
         "institution" : "University of Bristol",
+        "studyType": "BSc. Hons.",
         "area" : "Mathematics",
         "startDate": "1993-09-01",
         "endDate": "1996-06-01"
