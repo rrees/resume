@@ -1,7 +1,0 @@
-{
-  "devDependencies": {
-    "browser-sync": "^3.0.3",
-    "jsonresume-theme-elegant": "^1.16.1",
-    "resumed": "^4.0.0"
-  }
-}
